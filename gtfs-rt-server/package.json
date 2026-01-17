@@ -1,0 +1,16 @@
+{
+  "name": "busify-gtfs-rt-server",
+  "version": "1.0.0",
+  "description": "GTFS-RT server for Busify - provides real-time vehicle positions and trip updates",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "dependencies": {
+    "express": "^4.18.2",
+    "axios": "^1.6.0",
+    "gtfs-realtime-bindings": "^1.1.1",
+    "protobufjs": "^7.2.5"
+  }
+}

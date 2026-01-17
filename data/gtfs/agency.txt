@@ -1,0 +1,2 @@
+agency_id,agency_name,agency_url,agency_timezone,agency_lang,agency_phone
+2,CTP Cluj-Napoca,https://www.ctpcj.ro,Europe/Bucharest,ro,+40264430917

@@ -1,0 +1,25 @@
+{
+  "transitFeeds": [
+    {
+      "type": "gtfs",
+      "feedId": "ctpcj",
+      "source": "file:///otp/data/gtfs.zip"
+    }
+  ],
+  "osm": [
+    {
+      "source": "file:///otp/data/romania-cluj.osm.pbf"
+    }
+  ],
+  "demDefaults": {
+    "elevationUnitMultiplier": 1.0
+  },
+  "transitModelTimeZone": "Europe/Bucharest",
+  "embedRouterConfig": true,
+  "areaVisibility": true,
+  "platformEntriesLinking": true,
+  "parentStopLinking": true,
+  "matchBusRoutesToStreets": true,
+  "fetchElevationUS": false,
+  "maxDataImportIssuesPerFile": 1000
+}

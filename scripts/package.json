@@ -1,0 +1,12 @@
+{
+  "name": "busify-otp-scripts",
+  "version": "1.0.0",
+  "description": "Scripts for BusifyOTP - GTFS conversion and utilities",
+  "scripts": {
+    "convert-gtfs": "node convert-gtfs.js",
+    "download-osm": "bash download-osm.sh"
+  },
+  "dependencies": {
+    "axios": "^1.6.0"
+  }
+}

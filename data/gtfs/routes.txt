@@ -1,0 +1,158 @@
+route_id,agency_id,route_short_name,route_long_name,route_desc,route_type,route_color,route_text_color
+1,2,1,Str. Bucium - P-ta 1 Mai,Str. Bucium - P-ta 1 Mai,11,f3513c,FFFFFF
+2,2,100,P-ta Garii - B-dul Muncii,P-ta Garii - B-dul Muncii,0,f3513c,FFFFFF
+3,2,101,Str. Bucium - P-ta Garii,Str. Bucium - P-ta Garii,0,f3513c,FFFFFF
+4,2,102,Str. Bucium - B-dul Muncii,Str. Bucium - B-dul Muncii,0,f3513c,FFFFFF
+5,2,102L,Str. Bucium - DEPOU,Str. Bucium - DEPOU,0,f3513c,FFFFFF
+6,2,19,P-ta M. Viteazul - Str. E. Quinet,P-ta M. Viteazul - Str. E. Quinet,3,f3513c,FFFFFF
+7,2,20,Col. Borhanci - P-ta Stefan cel Mare,Col. Borhanci - P-ta Stefan cel Mare,3,f3513c,FFFFFF
+8,2,21,P-ta M. Viteazul - Cart. Buna Ziua,P-ta M. Viteazul - Cart. Buna Ziua,3,f3513c,FFFFFF
+9,2,22,P-ta Garii - Str. I. Moldovan,P-ta Garii - Str. I. Moldovan,3,f3513c,FFFFFF
+10,2,23,P-ta M. Viteazul - C.U.G,P-ta M. Viteazul - EMERSON,11,f3513c,FFFFFF
+12,2,24,Str. Unirii - Str. Bucium,Str. Unirii - Str. Bucium,3,f3513c,FFFFFF
+13,2,24B,Str. Unirii - Vivo Center,Str. Unirii - Vivo Center,3,f3513c,FFFFFF
+14,2,25,Str. Bucium - Str. Unirii,Str. Bucium - Str. Unirii,11,f3513c,FFFFFF
+15,2,25N,Str. Bucium - Str. Unirii,Str. Bucium - Str. Unirii,11,1500ff,FFFFFF
+16,2,26,Cart. Grigorescu - B-dul Muncii,Cart. Grigorescu - B-dul Muncii,3,f3513c,FFFFFF
+17,2,26L,Cart. Grigorescu - Str. Emerson,Cart. Grigorescu - Str. Emerson,3,f3513c,FFFFFF
+18,2,27,Cart. Grigorescu - P-ta Garii,Cart. Grigorescu - P-ta Garii,3,f3513c,FFFFFF
+19,2,28,Cart. Grigorescu - P-ta M. Viteazul,Cart. Grigorescu - P-ta M. Viteazul,3,f3513c,FFFFFF
+20,2,28B,Polus Center - P-ta M. Viteazul,Polus Center - P-ta M. Viteazul,3,f3513c,FFFFFF
+21,2,29,Roata Faget - Str. Henri Barbusse,Roata Faget - Str. Henri Barbusse,3,693cf3,FFFFFF
+22,2,3,Str. Unirii - P-ta Garii,Str. Unirii - P-ta Garii,11,f3513c,FFFFFF
+23,2,30,Cart. Grigorescu - Str. Aurel Vlaicu,Cart. Grigorescu - Str. Aurel Vlaicu,3,f3513c,FFFFFF
+24,2,31,P-ta M. Viteazul - Calea Baciului,P-ta M. Viteazul - Calea Baciului,3,f3513c,FFFFFF
+25,2,32,Str. C. Brancusi - P-ta M. Viteazul,Str. C. Brancusi - P-ta M. Viteazul,3,f3513c,FFFFFF
+26,2,32B,Str. C. Brancusi - P-ta Garii,Str. C. Brancusi - P-ta Garii,3,f3513c,FFFFFF
+27,2,33,Aleea Baisoara - P-ta M. Viteazul,Aleea Baisoara - P-ta M. Viteazul,3,f3513c,FFFFFF
+28,2,34,Aleea Baisoara - P-ta Garii,Aleea Baisoara - P-ta Garii,3,f3513c,FFFFFF
+29,2,35,Cart. Zorilor - P-ta Garii,Cart. Zorilor - P-ta Garii,3,f3513c,FFFFFF
+30,2,36B,P-ta M. Viteazul - Str. Ion Ionescu de la Brad,P-ta M. Viteazul - Str. Ion Ionescu de la Brad,3,f3513c,FFFFFF
+31,2,36L,P-ta M. Viteazul - Str. Emerson,P-ta M. Viteazul - Str. Emerson,3,f3513c,FFFFFF
+32,2,37,P-ta M. Viteazul - Str. Romulus Vuia,P-ta M. Viteazul - Str. Romulus Vuia,3,f3513c,FFFFFF
+33,2,38,P-ta M. Viteazul - Str. Vanatorului,P-ta M. Viteazul - Str. Vanatorului,3,f3513c,FFFFFF
+34,2,39,P-ta M. Viteazul - Valea Chintaului,P-ta M. Viteazul - Valea Chintaului,3,f3513c,FFFFFF
+35,2,39L,P-ta M. Viteazul - Catun,P-ta M. Viteazul - Catun,3,f3513c,FFFFFF
+36,2,4,Str. Aurel Vlaicu - P-ta Garii,Str. Aurel Vlaicu - P-ta M. Garii,11,f3513c,FFFFFF
+37,2,40,P-ta Stefan cel Mare - Colonia Faget,P-ta Stefan cel Mare - Colonia Faget,3,f3513c,FFFFFF
+38,2,40S,P-ta Stefan cel Mare - Calea Turzii,P-ta Stefan cel Mare - Calea Turzii,3,f3513c,FFFFFF
+39,2,41,Cart. Grigorescu - P-ta 1 Mai,Cart. Grigorescu - P-ta 1 Mai,3,f3513c,FFFFFF
+40,2,42,P-ta M. Viteazul - Str. Campului,P-ta M. Viteazul - Str. Campului,3,f3513c,FFFFFF
+41,2,43,Cart. Grigorescu - Cart. Zorilor,Cart. Grigorescu - Cart. Zorilor,3,f3513c,FFFFFF
+42,2,43B,Cart. Grigorescu - Calea Turzii,Cart. Grigorescu - Calea Turzii,3,f3513c,FFFFFF
+43,2,43P,Polus Center - Cart. Zorilor,Polus Center - Cart. Zorilor,3,f3513c,FFFFFF
+44,2,46,Str. Eugen Ionesco - P-ta Stefan cel Mare,Str. Eugen Ionesco - P-ta Stefan cel Mare,3,f3513c,FFFFFF
+45,2,46B,Cart. Zorilor - Str. Aurel Vlaicu,Cart. Zorilor - Str. Aurel Vlaicu,3,f3513c,FFFFFF
+46,2,47,P-ta M. Viteazul - Str. Harghitei,P-ta M. Viteazul - Str. Harghitei,3,f3513c,FFFFFF
+47,2,48,Aleea Baisoara - B-dul Muncii,Aleea Baisoara - B-dul Muncii,3,f3513c,FFFFFF
+48,2,48L,Aleea Baisoara - Str. Emerson,Aleea Baisoara - Str. Emerson,3,f3513c,FFFFFF
+49,2,5,P-ta Garii - str. Traian Vuia,P-ta Garii - str. Traian Vuia,11,f3513c,FFFFFF
+50,2,50,Cart. Zorilor - B-dul Muncii,Cart. Zorilor - B-dul Muncii,3,f3513c,FFFFFF
+51,2,50L,Cart. Zorilor - Str. Emerson,Cart. Zorilor - Str. Emerson,3,f3513c,FFFFFF
+52,2,52,Str. Bucium - Str. Plevnei,Str. Bucium - Str. Plevnei,3,f3513c,FFFFFF
+53,2,6,Str. Bucium - Str. Aurel Vlaicu,Str. Bucium - Str. Aurel Vlaicu,11,f3513c,FFFFFF
+54,2,7,Str. Aurel Vlaicu - Str. Izlazului,Str. Aurel Vlaicu - Str. Izlazului,11,f3513c,FFFFFF
+55,2,8,P-ta M. Viteazul - Str. Traian Vuia,P-ta M. Viteazul - Str. Traian Vuia,11,f3513c,FFFFFF
+56,2,8L,Maresal C-tin Prezan - AGRO TRANSILVANIA,Maresal C-tin Prezan - AGRO TRANSILVANIA,3,f3513c,FFFFFF
+57,2,87B,Str. Bucium - Polus Center,Str. Bucium - Polus Center,3,f3513c,FFFFFF
+58,2,9,Str. Bucium - P-ta Garii,Str. Bucium - P-ta Garii,3,f3513c,FFFFFF
+59,2,M11,P-ta Cipariu - Feleacu,P-ta Cipariu - Feleacu,3,f3513c,FFFFFF
+60,2,M12,P-ta Cipariu - Valcele,P-ta Cipariu - Valcele,3,f3513c,FFFFFF
+61,2,M13,P-ta Stefan cel Mare - Gheorgheni,P-ta Stefan cel Mare - Gheorgheni,3,f3513c,FFFFFF
+62,2,M16,P-ta Stefan cel Mare - Pasaj Ciurila,P-ta Stefan cel Mare - Pasaj Ciurila,3,f3513c,FFFFFF
+63,2,M21,Bucium - Floresti Cetate,Bucium - Floresti Cetate,3,f3513c,FFFFFF
+64,2,M22,Bucium - Floresti Sesul de Sus,Bucium - Floresti Sesul de Sus,3,f3513c,FFFFFF
+65,2,M23,Calea Floresti - Luna de Sus,Calea Floresti - Luna de Sus,3,f3513c,FFFFFF
+66,2,M24,Str. Bucium - Floresti / Ferma,Str. Bucium - Floresti / Ferma,3,f3513c,FFFFFF
+67,2,M25,Str. Bucium - Tauti,Str. Bucium - Tauti,3,f3513c,FFFFFF
+68,2,M26U,Uzinei Electrice - Floresti / Cetate,Uzinei Electrice - Floresti / Cetate (untold),3,f3513c,FFFFFF
+69,2,M31,P-ta M.Viteazul - Comuna Baciu,P-ta M.Viteazul - Comuna Baciu,3,f3513c,FFFFFF
+70,2,M32,P-ta Garii - Baciu / Suceagu,P-ta Garii - Baciu / Suceagu,3,f3513c,FFFFFF
+71,2,M33,P-ta Garii - Corusu / Salistea Noua,P-ta Garii - Corusu / Salistea Noua,3,f3513c,FFFFFF
+72,2,M34,P-ta Garii - Baciu / Mera,P-ta Garii - Baciu / Mera,3,f3513c,FFFFFF
+73,2,M35,P-ta Garii - Popesti Deal,P-ta Garii - Popesti Deal,3,f3513c,FFFFFF
+74,2,M37,Cluj-Napoca - Feiurdeni / Satu Lung,Cluj-Napoca - Feiurdeni / Satu Lung,3,f3513c,FFFFFF
+75,2,M38,Cluj-Napoca - Macicasu,Cluj-Napoca - Macicasu,3,f3513c,FFFFFF
+76,2,M39,Cluj-Napoca - Chinteni Lac,Cluj-Napoca - Chinteni Lac,3,f3513c,FFFFFF
+77,2,M39L,Cluj-Napoca - Deus,Cluj-Napoca - Deus,3,f3513c,FFFFFF
+78,2,M41,Str. Aurel Vlaicu - Apahida,Str. Aurel Vlaicu - Apahida,3,f3513c,FFFFFF
+79,2,M41L,Str. Aurel Vlaicu - Campenesti,Str. Aurel Vlaicu - Campenesti,3,f3513c,FFFFFF
+80,2,M42,Str. Aurel Vlaicu - Sannicoara,Str. Aurel Vlaicu - Sannicoara,3,f3513c,FFFFFF
+81,2,M42L,Str. Aurel Vlaicu -  Parcul Industrial Nervia,Str. Aurel Vlaicu -  Parcul Industrial Nervia,3,f3513c,FFFFFF
+82,2,M43,Str. Aurel Vlaicu - Dezmir,Str. Aurel Vlaicu - Dezmir,3,f3513c,FFFFFF
+83,2,M44,Str. A. Vlaicu - Corpadea,Str. A. Vlaicu - Corpadea,3,f3513c,FFFFFF
+84,2,M45,Str. A. Vlaicu - Pata,Str. A. Vlaicu - Pata,3,f3513c,FFFFFF
+85,2,101A,Str.Bucium - P-ta Garii Autobuze,Bucium - P-ta Garii Autobuze,3,000,FFFFFF
+88,2,18,Str. Posada - Str. Veseliei,Str. Posada - Str. Voievod Gelu,3,000,FFFFFF
+90,2,30U,Grigorescu - IRA (Untold),Grigorescu - IRA,3,000,FFFFFF
+92,2,M26,Floresti - Cluj Napoca,Floresti - P-ta Mihai Viteazul Sud,3,000,FFFFFF
+93,2,TE1,Transport Elevi Manastur,,3,000,FFFFFF
+94,2,TE2,Transport Elevi Bucium,,3,000,FFFFFF
+95,2,TE3,Transport Elevi Zorilor,,3,000,FFFFFF
+96,2,TE4,Transport Elevi Unirii,,3,000,FFFFFF
+97,2,TE5,Transport Elevi IRA,,3,000,FFFFFF
+105,2,52L,Bucium - EMERSON,Bucium - EMERSON,3,000,FFFFFF
+106,2,TE6,Transport Elevi-Manastur - Kogalniceanu,Manastur - Kogalniceanu,3,000,FFFFFF
+107,2,TE7,Transport Elevi-Bucium - Kogalniceanu,Bucium - Kogalniceanu,3,000,FFFFFF
+108,2,TE8,Transport Elevi-Plevnei - Kogalniceanu,Plevnei - Kogalniceanu,3,000,FFFFFF
+109,2,TE9,Transport Elevi-Unirii - Kogalniceanu,Unirii - Kogalniceanu,3,000,FFFFFF
+110,2,TE10,Transport Elevi-Zorilor - Kogalniceanu,Zorilor - Kogalniceanu,3,000,FFFFFF
+111,2,TE11,Transport Elevi-Drum Faget - Kogalniceanu,Drum Faget - Kogalniceanu,3,000,FFFFFF
+112,2,TE12,Transport Elevi-Grigorescu - Kogalniceanu,Grigorescu - Kogalniceanu,3,000,FFFFFF
+113,2,45,Zorilor - Unirii,Zorilor - Unirii,3,000,FFFFFF
+114,2,44,Grigorescu - Soporului,Grigorescu - Soporului,3,000,FFFFFF
+115,2,53,P-ta Agroalimentara IRA - P-ta Mihai Viteazul,P-ta Agroalimentara IRA - P-ta Mihai Viteazul,3,000,FFFFFF
+116,2,29S,Sf. Ion - P.M.V. Sud,Sf. Ion - P.M.V. Sud,3,000,FFFFFF
+117,2,2,Ion Mester - P-ta Garii,Ion Mester - P-ta Garii,11,000,FFFFFF
+119,2,10,Gheorgheni - CUG,Gheorgheni - CUG,11,000,FFFFFF
+120,2,14,Ion Mester - CUG,Ion Mester - CUG,11,000,FFFFFF
+121,2,M51,Bucium - Pensiunea Dalia Gilau ,Bucium - Pensiunea Dalia Gilau,3,000,FFFFFF
+122,2,M52,Bucium - Somesul Rece,Bucium - Somesul Rece,3,000,FFFFFF
+129,2,8D,P-ta Marasti - AGRO TRANSILVANIA,P-ta Marasti - AGRO TRANSILVANIA,3,000,FFFFFF
+131,2,46L,P-ţa Ştefan cel Mare  -  Colonia Faget,P-ţa Ştefan cel Mare  -  Colonia Faget,3,000,FFFFFF
+132,2,TE13,Transport Elevi-Lombului-Kogalniceanu,Lombului-Kogalniceanu,3,000,FFFFFF
+133,2,TE14,Transport Elevi-Str.Campina - Liceul Teoretic Gheorghe Sincai,Str.Campina - Liceul Teoretic Gheorghe Sincai,3,000,FFFFFF
+134,2,52B,Str. Bucium - Str. I. Ionescu de la Brad,Str. Bucium - Str. I. Ionescu de la Brad,3,000,FFFFFF
+137,2,TE5B,Plevnei - Barc - Liceul Avram Iancu,Plevnei - Barc - Liceul Avram Iancu,3,000,FFFFFF
+138,2,TE8B,Plevnei - Barc - Kogalniceanu,Plevnei - Barc - Kogalniceanu,3,000,FFFFFF
+139,2,M12L,Posada - Feleacu - Valcele,Posada - Feleacu - Valcele,3,000,FFFFFF
+144,2,M75,TE1 Floresti,,3,000,FFFFFF
+145,2,M76,TE2 Floresti,,3,000,FFFFFF
+146,2,M77,TE3 Floresti,,3,000,FFFFFF
+147,2,M78,TE4 Floresti,,3,000,FFFFFF
+148,2,M79,TE5 Floresti,,3,000,FFFFFF
+149,2,M80,TE6 Floresti,,3,000,FFFFFF
+150,2,M61,Posada - Aiton - Rediu,Posada - Aiton - Rediu,3,ff0000,FFFFFF
+151,2,M71,Posada - Petrestii de Jos,Posada - Petrestii de Jos,3,fc002e,FFFFFF
+152,2,54N,Zorilor - Donath,Zorilor - Donath,3,002fff,FFFFFF
+153,2,5N,P-ta Garii - Traian Vuia,P-ta Garii - Traian Vuia,11,0048ff,FFFFFF
+155,2,50D,P-ta Mihai Viteazu - Str. Panselutelor,P-ta Mihai Viteazu - Str. Panselutelor,3,000,FFFFFF
+156,2,M81,Str. Bucium - Savadisla,Str. Bucium - Finisel,3,0d00ff,FFFFFF
+157,2,M17,Cluj N.– sat Saliste,Cluj N.– sat Saliste,3,000,FFFFFF
+158,2,M18,Cluj-N – Filea de Jos – Filea de Sus,Cluj-N – Filea de Jos – Filea de Sus,3,000,FFFFFF
+160,2,M34B,P-ta Garii - Mera Noua,,3,000,FFFFFF
+161,2,56,P-ta Mihai Viteazu- Dambu Rotund,P-ta Mihai Viteazu- Dambu Rotund,3,000,FFFFFF
+162,2,M75L,TE1 Floresti,,3,000,FFFFFF
+164,2,57,Dunarii - Gheorgheni,,3,000,FFFFFF
+166,2,4N,Str. Aurel Vlaicu - P-ta Garii,Str. Aurel Vlaicu - P-ta Garii,11,000,FFFFFF
+167,2,M21S,Bucium - Ferma Floresti,Bucium - Ferma Floresti,3,000,FFFFFF
+168,2,M22S,Bucium - Primaria Floresti,Bucium - Primaria Floresti,3,000,FFFFFF
+169,2,M26S,Cluj-Napoca - Primaria Floresti,Cluj-Napoca - Primaria Floresti,3,000,FFFFFF
+170,2,M24L,Bucium - Floresti / Ferma,Bucium - Floresti / Ferma,3,000,FFFFFF
+171,2,57L,Gheorgheni - Emerson,,3,000,FFFFFF
+172,2,89S,Baciu-Emerson,Baciu-Emerson,3,000,FFFFFF
+174,2,88A,Floresti Cetate - Emerson,Floresti Cetate - Emerson (traseu M21),3,000,FFFFFF
+175,2,88B,Floresti Cetate - Emerson,Floresti Cetate - Emerson ( traseu M21),3,000,FFFFFF
+176,2,88D,Floresti Cetate - Emerson,Floresti Cetate (M21)- Emerson ,3,000,FFFFFF
+177,2,88E,Emerson - Floresti Cetate ,Emerson - Floresti Cetate ,3,000,FFFFFF
+178,2,88F,Emerson - Floresti Cetate ,Emerson - Floresti Cetate (M21),3,000,FFFFFF
+179,2,88L,Chinteni - Emerson,Chinteni - Emerson,3,000,FFFFFF
+180,2,88K,Baciu - Emerson,Baciu - Emerson,3,000,FFFFFF
+181,2,M27,Razoare Floresti, Razoare - Vivo Cluj,3,000,FFFFFF
+183,2,A1,Piata Mihai Viteazu - Aeroport,Piata Mihai Viteazu - Aeroport,3,000,FFFFFF
+184,2,M26N,Floresti - Cluj Napoca,Floresti - Cluj Napoca Noapte,3,000,FFFFFF
+185,2,M41N,Str. Aurel Vlaicu - Apahida,Str. Aurel Vlaicu - Apahida ,3,000,FFFFFF
+186,2,39C,Vama Chinteni - Creic,Vama Chinteni - Creic,3,000,FFFFFF
+187,2,12,Aurel Vlaicu-CUG,Aurel Vlaicu-CUG,11,000000,FFFFFF
+188,2,8S,Aurel Vlaicu- Cimitir Mos Ion Roata,Aurel Vlaicu- Cimitir Mos Ion Roata,3,000,FFFFFF
+189,2,39S,Piata M. Viteazul-Cimitirul Pomet,Piata M. Viteazul-Cimitirul Pomet,3,000,FFFFFF

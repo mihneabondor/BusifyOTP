@@ -1,0 +1,42 @@
+services:
+  # OpenTripPlanner main service
+  otp:
+    build: .
+    container_name: busify-otp
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./data:/otp/data          # GTFS + OSM + config + graph files
+    environment:
+      - JAVA_OPTS=-Xmx4G
+    depends_on:
+      gtfs-rt:
+        condition: service_healthy
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8080/otp/actuators/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 300s  # Graph building can take 5+ minutes
+
+  # GTFS-RT server for real-time updates
+  gtfs-rt:
+    build:
+      context: ./gtfs-rt-server
+      dockerfile: Dockerfile
+    container_name: busify-gtfs-rt
+    ports:
+      - "8081:8081"
+    environment:
+      - TRANZY_API_KEY=${TRANZY_API_KEY:-ksRfq3mejazGhBobQYkPrgAUfnFaClVcgTa0eIlJ}
+      - TRANZY_AGENCY_ID=2
+      - UPDATE_INTERVAL_SECONDS=10
+      - PORT=8081
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "wget", "--no-verbose", "--tries=1", "--spider", "http://localhost:8081/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 30s

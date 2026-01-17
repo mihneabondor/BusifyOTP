@@ -1,0 +1,27 @@
+# Environment files
+.env
+
+# Data files (large, should be downloaded separately)
+data/*.osm
+data/*.osm.pbf
+data/*.zip
+
+# Built graphs (large, should be built locally)
+graphs/
+
+# Logs
+*.log
+logs/
+
+# Node modules (for GTFS-RT server)
+node_modules/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
