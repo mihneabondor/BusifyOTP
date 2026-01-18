@@ -1,4 +1,4 @@
 service_id,monday,tuesday,wednesday,thursday,friday,saturday,sunday,start_date,end_date
-weekday,1,1,1,1,1,0,0,20260117,20270117
-saturday,0,0,0,0,0,1,0,20260117,20270117
-sunday,0,0,0,0,0,0,1,20260117,20270117
+weekday,1,1,1,1,1,0,0,20260118,20270118
+saturday,0,0,0,0,0,1,0,20260118,20270118
+sunday,0,0,0,0,0,0,1,20260118,20270118

@@ -5,21 +5,16 @@
  * in GTFS-Realtime format for OpenTripPlanner consumption.
  *
  * KEY DESIGN NOTE:
- * Tranzy API only provides trip IDs like "43_0" (route_id + direction), without
- * actual arrival/departure times. OTP still works because:
+ * The GTFS uses trip IDs in the format: "{base_trip_id}_{service}_{index}"
+ * where:
+ *   - base_trip_id: e.g., "43_0" (route_id + direction)
+ *   - service: "weekday", "saturday", or "sunday"
+ *   - index: trip number for that service (based on timetable departure order)
  *
- * 1. STATIC GTFS (convert-gtfs.js):
- *    - Creates "time-expanded" trips: "43_0" -> "43_0_0", "43_0_1", ..., "43_0_18"
- *    - Each variant represents an hourly departure (5AM, 6AM, ..., 11PM)
- *    - Generates synthetic times assuming 2-minute intervals between stops
- *
- * 2. GTFS-RT (this file):
- *    - Maps real-time vehicles to the correct expanded trip based on current hour
- *    - Estimates arrival times using vehicle position + speed + haversine distance
- *    - OTP uses these real-time estimates to override the synthetic static schedule
- *
- * This approach works well for real-time routing even without actual timetables,
- * since OTP will show the actual ETA based on where vehicles currently are.
+ * This server maps real-time vehicles to the closest scheduled trip by:
+ * 1. Determining current service type (weekday/saturday/sunday)
+ * 2. Finding trips that should be running near the current time
+ * 3. Matching vehicles to those trips
  *
  * Endpoints:
  * - GET /gtfs-rt/vehicle-positions - Vehicle positions feed (protobuf)
@@ -43,8 +38,7 @@ const CONFIG = {
   updateIntervalSeconds: parseInt(process.env.UPDATE_INTERVAL_SECONDS) || 10,
   feedId: 'ctpcj',
   timezone: 'Europe/Bucharest',
-  // Hours array used for time-expanded trips (must match convert-gtfs.js)
-  startHours: [5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23]
+  timetableUrl: 'https://orare.busify.ro/public/buses_detail.json'
 };
 
 // API key rotation (same as BusifyServer)
@@ -73,6 +67,13 @@ let staticCache = {
   routes: [],
   stops: [],
   stopTimes: [],
+  loaded: false
+};
+
+// Cache for timetable data (from Busify)
+let timetableCache = {
+  data: null,
+  tripSchedules: {}, // Maps base_trip_id -> { weekday: [...times], saturday: [...], sunday: [...] }
   loaded: false
 };
 
@@ -141,24 +142,177 @@ async function fetchStaticData() {
       loaded: true
     };
 
-    console.log('Static data loaded');
+    console.log(`Static data loaded: ${trips.data.length} trips, ${routes.data.length} routes`);
   } catch (error) {
     console.error('Error fetching static data:', error.message);
   }
 }
 
 /**
+ * Fetch timetable data from Busify and build schedule lookup
+ */
+async function fetchTimetableData() {
+  try {
+    const response = await axios.get(CONFIG.timetableUrl);
+    timetableCache.data = response.data;
+
+    // Build trip schedule lookup
+    // Maps route short name -> departure times for each service
+    const scheduleByRoute = {};
+
+    for (const category of ['urbane', 'metropolitane', 'noapte']) {
+      for (const bus of (response.data[category] || [])) {
+        const routeName = bus.name;
+        scheduleByRoute[routeName] = {
+          weekday: [],
+          saturday: [],
+          sunday: []
+        };
+
+        // Parse weekday schedule (lv)
+        if (bus.station?.lv?.lines) {
+          scheduleByRoute[routeName].weekday = bus.station.lv.lines
+            .map(([dep, arr]) => parseTimeToMinutes(dep))
+            .filter(t => t !== null)
+            .sort((a, b) => a - b);
+        }
+
+        // Parse saturday schedule (s)
+        if (bus.station?.s?.lines) {
+          scheduleByRoute[routeName].saturday = bus.station.s.lines
+            .map(([dep, arr]) => parseTimeToMinutes(dep))
+            .filter(t => t !== null)
+            .sort((a, b) => a - b);
+        }
+
+        // Parse sunday schedule (d)
+        if (bus.station?.d?.lines) {
+          scheduleByRoute[routeName].sunday = bus.station.d.lines
+            .map(([dep, arr]) => parseTimeToMinutes(dep))
+            .filter(t => t !== null)
+            .sort((a, b) => a - b);
+        }
+      }
+    }
+
+    // Now map route_id to trip schedules
+    // We need to map Tranzy route_id -> route_short_name -> schedule
+    const routeIdToShortName = {};
+    staticCache.routes.forEach(r => {
+      routeIdToShortName[r.route_id] = r.route_short_name;
+    });
+
+    // Build tripSchedules: base_trip_id -> schedules
+    timetableCache.tripSchedules = {};
+    staticCache.trips.forEach(t => {
+      const routeShortName = routeIdToShortName[t.route_id];
+      if (routeShortName && scheduleByRoute[routeShortName]) {
+        timetableCache.tripSchedules[t.trip_id] = scheduleByRoute[routeShortName];
+      }
+    });
+
+    timetableCache.loaded = true;
+    console.log(`Timetable loaded: ${Object.keys(scheduleByRoute).length} routes with schedules`);
+  } catch (error) {
+    console.error('Error fetching timetable data:', error.message);
+  }
+}
+
+/**
+ * Parse time string (HH:MM) to minutes since midnight
+ */
+function parseTimeToMinutes(timeStr) {
+  if (!timeStr || timeStr === 'Suspendat' || timeStr.includes('*')) {
+    return null;
+  }
+  const [hours, minutes] = timeStr.split(':').map(Number);
+  if (isNaN(hours) || isNaN(minutes)) return null;
+  return hours * 60 + minutes;
+}
+
+/**
+ * Get current service type based on day of week
+ */
+function getCurrentServiceType() {
+  const now = new Date();
+  const bucharestTime = new Date(now.toLocaleString('en-US', { timeZone: CONFIG.timezone }));
+  const dayOfWeek = bucharestTime.getDay(); // 0 = Sunday, 6 = Saturday
+
+  if (dayOfWeek === 0) return 'sunday';
+  if (dayOfWeek === 6) return 'saturday';
+  return 'weekday';
+}
+
+/**
+ * Get current time in minutes since midnight (Bucharest timezone)
+ */
+function getCurrentTimeMinutes() {
+  const now = new Date();
+  const bucharestTime = new Date(now.toLocaleString('en-US', { timeZone: CONFIG.timezone }));
+  return bucharestTime.getHours() * 60 + bucharestTime.getMinutes();
+}
+
+/**
+ * Map a Tranzy trip_id to the GTFS trip_id based on current time and service
+ *
+ * Tranzy: "43_0" -> GTFS: "43_0_weekday_5" (where 5 is the trip index)
+ *
+ * Strategy:
+ * 1. Get current service type (weekday/saturday/sunday)
+ * 2. Get scheduled departure times for this trip's route
+ * 3. Find the trip that should be running now (closest departure in the past)
+ */
+function mapToExpandedTripId(tranzyTripId, routeId) {
+  if (!tranzyTripId) return undefined;
+
+  const serviceType = getCurrentServiceType();
+  const currentMinutes = getCurrentTimeMinutes();
+
+  // Get schedule for this trip
+  const schedule = timetableCache.tripSchedules[tranzyTripId];
+
+  if (!schedule || !schedule[serviceType] || schedule[serviceType].length === 0) {
+    // Fallback: use hour-based index for unmatched routes (legacy behavior)
+    const now = new Date();
+    const bucharestTime = new Date(now.toLocaleString('en-US', { timeZone: CONFIG.timezone }));
+    const currentHour = bucharestTime.getHours();
+
+    // Map hour to index (5AM = 0, 6AM = 1, ..., 23 = 18)
+    let hourIndex = Math.max(0, currentHour - 5);
+    if (hourIndex > 18) hourIndex = 18;
+    if (currentHour < 5) hourIndex = 18; // Late night uses last trip
+
+    return `${tranzyTripId}_${hourIndex}`;
+  }
+
+  const departures = schedule[serviceType];
+
+  // Find the closest departure that's in the past or very recent
+  // We allow up to 90 minutes since a trip can still be running
+  let tripIndex = 0;
+  for (let i = 0; i < departures.length; i++) {
+    const depTime = departures[i];
+    // Allow trips that departed up to 90 minutes ago
+    if (depTime <= currentMinutes + 5) { // +5 minutes tolerance for slight delays
+      tripIndex = i;
+    } else {
+      break;
+    }
+  }
+
+  // Handle early morning (before first departure)
+  if (currentMinutes < departures[0] - 5) {
+    // Use last trip from previous day (or just the first one)
+    tripIndex = 0;
+  }
+
+  return `${tranzyTripId}_${serviceType}_${tripIndex}`;
+}
+
+/**
  * Build GTFS-RT VehiclePositions feed
  */
 function buildVehiclePositionsFeed(vehicles) {
-  const FeedMessage = GtfsRealtimeBindings.transit_realtime.FeedMessage;
-  const FeedHeader = GtfsRealtimeBindings.transit_realtime.FeedHeader;
-  const FeedEntity = GtfsRealtimeBindings.transit_realtime.FeedEntity;
-  const VehiclePosition = GtfsRealtimeBindings.transit_realtime.VehiclePosition;
-  const Position = GtfsRealtimeBindings.transit_realtime.Position;
-  const TripDescriptor = GtfsRealtimeBindings.transit_realtime.TripDescriptor;
-  const VehicleDescriptor = GtfsRealtimeBindings.transit_realtime.VehicleDescriptor;
-
   const entities = vehicles.map((v, idx) => {
     // Find trip info
     const trip = staticCache.trips.find(t => t.trip_id === v.trip_id);
@@ -167,7 +321,7 @@ function buildVehiclePositionsFeed(vehicles) {
       id: `vehicle_${v.id || idx}`,
       vehicle: {
         trip: {
-          tripId: mapToExpandedTripId(v.trip_id), // Map to time-expanded GTFS trip ID
+          tripId: mapToExpandedTripId(v.trip_id, v.route_id),
           routeId: v.route_id ? String(v.route_id) : undefined,
           directionId: trip ? trip.direction_id : undefined
         },
@@ -205,17 +359,9 @@ function buildVehiclePositionsFeed(vehicles) {
 /**
  * Build GTFS-RT TripUpdates feed
  * Provides estimated arrival times based on vehicle positions
- *
- * Note: Since we only have trip IDs like "43_0" (route_id + direction) without
- * actual arrival/departure times, we estimate arrival times based on:
- * - Vehicle's current position
- * - Vehicle's speed (or default 20 km/h)
- * - Haversine distance to remaining stops
  */
 function buildTripUpdatesFeed(vehicles) {
-  // Group stop times by BASE trip ID (without the hour index suffix)
-  // Tranzy provides trip_id like "43_0", and GTFS has expanded versions like "43_0_0", "43_0_1", etc.
-  // We use the base trip_id to look up the stop sequence since all hourly variants share the same stops
+  // Group stop times by BASE trip ID
   const tripStopTimes = {};
   staticCache.stopTimes.forEach(st => {
     if (!tripStopTimes[st.trip_id]) {
@@ -232,8 +378,6 @@ function buildTripUpdatesFeed(vehicles) {
   const entities = [];
 
   vehicles.forEach((v, idx) => {
-    // Use the original Tranzy trip_id to look up stop sequence
-    // (staticCache.stopTimes comes from Tranzy API which uses base trip IDs)
     if (!v.trip_id || !tripStopTimes[v.trip_id]) return;
 
     const tripStops = tripStopTimes[v.trip_id];
@@ -301,7 +445,7 @@ function buildTripUpdatesFeed(vehicles) {
         id: `trip_${v.trip_id}_${idx}`,
         tripUpdate: {
           trip: {
-            tripId: mapToExpandedTripId(v.trip_id), // Map to time-expanded GTFS trip ID
+            tripId: mapToExpandedTripId(v.trip_id, v.route_id),
             routeId: v.route_id ? String(v.route_id) : undefined,
             directionId: trip ? trip.direction_id : undefined
           },
@@ -346,41 +490,6 @@ function toRad(deg) {
 }
 
 /**
- * Map a Tranzy trip_id to the time-expanded GTFS trip_id based on current hour
- * Tranzy: "43_0" -> GTFS: "43_0_X" where X is the hour index
- *
- * The hour index maps to startHours array:
- * Index 0 = 5:00, Index 1 = 6:00, ..., Index 18 = 23:00
- */
-function mapToExpandedTripId(tranzyTripId) {
-  if (!tranzyTripId) return undefined;
-
-  // Get current hour in Bucharest timezone
-  const now = new Date();
-  const bucharestTime = new Date(now.toLocaleString('en-US', { timeZone: CONFIG.timezone }));
-  const currentHour = bucharestTime.getHours();
-
-  // Find the closest hour index that's <= current hour
-  // startHours = [5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23]
-  let hourIndex = 0;
-  for (let i = 0; i < CONFIG.startHours.length; i++) {
-    if (CONFIG.startHours[i] <= currentHour) {
-      hourIndex = i;
-    } else {
-      break;
-    }
-  }
-
-  // If current hour is before 5 AM, use the last hour (23:00) from previous day
-  // or the first hour (5:00) - depends on your preference
-  if (currentHour < CONFIG.startHours[0]) {
-    hourIndex = CONFIG.startHours.length - 1; // Use 23:00 trips for late night
-  }
-
-  return `${tranzyTripId}_${hourIndex}`;
-}
-
-/**
  * Encode feed to protobuf
  */
 function encodeFeed(feed) {
@@ -397,7 +506,10 @@ app.get('/health', (req, res) => {
     status: 'ok',
     vehicleCount: vehicleCache.data.length,
     lastUpdate: new Date(vehicleCache.timestamp).toISOString(),
-    staticDataLoaded: staticCache.loaded
+    staticDataLoaded: staticCache.loaded,
+    timetableLoaded: timetableCache.loaded,
+    currentService: getCurrentServiceType(),
+    currentTimeMinutes: getCurrentTimeMinutes()
   });
 });
 
@@ -440,6 +552,26 @@ app.get('/vehicles', (req, res) => {
   res.json(vehicleCache.data);
 });
 
+// Debug endpoint to check trip mapping
+app.get('/debug/trip-mapping', (req, res) => {
+  const vehicles = vehicleCache.data.slice(0, 10);
+  const mappings = vehicles.map(v => ({
+    vehicleId: v.id,
+    tranzyTripId: v.trip_id,
+    routeId: v.route_id,
+    gtfsTripId: mapToExpandedTripId(v.trip_id, v.route_id),
+    hasSchedule: !!(timetableCache.tripSchedules[v.trip_id])
+  }));
+
+  res.json({
+    currentService: getCurrentServiceType(),
+    currentTimeMinutes: getCurrentTimeMinutes(),
+    currentTimeFormatted: `${Math.floor(getCurrentTimeMinutes() / 60)}:${(getCurrentTimeMinutes() % 60).toString().padStart(2, '0')}`,
+    scheduledTripsCount: Object.keys(timetableCache.tripSchedules).length,
+    mappings
+  });
+});
+
 // ============ STARTUP ============
 
 async function startServer() {
@@ -447,6 +579,9 @@ async function startServer() {
 
   // Load static data
   await fetchStaticData();
+
+  // Load timetable data
+  await fetchTimetableData();
 
   // Initial vehicle fetch
   await fetchVehicles();
@@ -457,6 +592,9 @@ async function startServer() {
   // Refresh static data daily
   setInterval(fetchStaticData, 24 * 60 * 60 * 1000);
 
+  // Refresh timetable data daily
+  setInterval(fetchTimetableData, 24 * 60 * 60 * 1000);
+
   app.listen(CONFIG.port, () => {
     console.log(`GTFS-RT Server running on port ${CONFIG.port}`);
     console.log(`Endpoints:`);
@@ -465,6 +603,7 @@ async function startServer() {
     console.log(`  - GET /gtfs-rt/vehicle-positions.json`);
     console.log(`  - GET /gtfs-rt/trip-updates`);
     console.log(`  - GET /gtfs-rt/trip-updates.json`);
+    console.log(`  - GET /debug/trip-mapping`);
   });
 }
 
